@@ -6,6 +6,7 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
+from quantilica.core.dates import isoformat_utc
 from quantilica.core.exceptions import MetadataError, StorageError
 from quantilica.core.manifests import DownloadManifest
 from quantilica.core.storage import LocalStorage, ObjectStat
@@ -282,7 +283,7 @@ def catalog_from_dict(payload: dict[str, Any]) -> MetadataCatalog:
         series=[Series(**item) for item in payload.get("series", [])],
         periods=[Period(**item) for item in payload.get("periods", [])],
         territories=[Territory(**item) for item in payload.get("territories", [])],
-        generated_at=payload.get("generated_at"),
+        generated_at=payload.get("generated_at") or isoformat_utc(),
         metadata=dict(payload.get("metadata", {})),
     )
 
